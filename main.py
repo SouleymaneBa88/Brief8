@@ -1,9 +1,11 @@
 from GestionnaireBiblio import GestionnaireBibliotheque
+from authentification import authentification
 
 class Menu:
 
     def __init__(self):
         self.gestion = GestionnaireBibliotheque()
+        self.authentif = authentification()
 
     def lancer(self):
 
@@ -17,7 +19,7 @@ class Menu:
             print("5. Emprunter")
             print("6. Retourner")
             print("7. Voir emprunts")
-            print("8. Quitter")
+            print("8. Deconnection")
 
             try:
                 choix = int(input("Menu: "))
@@ -95,11 +97,30 @@ class Menu:
                     self.gestion.afficher_emprunts()
 
                 case 8:
-                    print("Fin du programme.")
                     break
-
                 case _:
                     print("Choix invalide.")
 
-menu = Menu()
-menu.lancer()
+
+    def compte(self):
+        while True:
+            print("Si vous n'avez pas  de compte inscrivez-vous (choix=1)")
+            print("1.Inscrivez-vous")
+            print("2.Connectez-vous")
+            choix = int(input("Menu "))
+            if choix == 1:
+                self.authentif.inscription()
+                print("Inscription avec Succes!")
+            elif choix == 2:
+                self.authentif.connexion()
+                if not self.authentif.connexion():
+                    print("oups")
+                else:
+                    menu = Menu()
+                    menu.lancer()
+                break
+            else:
+                print("Choix incorrect, Choisi entre 1 et 2")
+
+programme = Menu()
+programme.compte()
