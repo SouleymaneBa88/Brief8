@@ -24,6 +24,7 @@ class GestionnaireBibliotheque:
             type_doc = "Livre"
         elif choix == "2":
             type_doc = "Magazine"
+            auteur = None
         else:
             print("Choix invalide.")
             return
@@ -65,7 +66,10 @@ class GestionnaireBibliotheque:
         print("-" * 40)
 
         for row in resultats:
-            print(f"ID: {row['id_adherent']} | Nom: {row['nom']}")
+            print(f"ID: {row['id_adherent']}")
+            print(f"Nom: {row['nom']}")
+            print("-" * 40)
+
 
         cursor.close()
 
@@ -86,7 +90,10 @@ class GestionnaireBibliotheque:
         print("-" * 40)
 
         for row in resultats:
-            print(f"ID: {row['id_doc']} | Titre: {row['titre']} | Disponible: {row['disponiblite']}")
+            print(f"ID: {row['id_doc']}")
+            print(f"Titre: {row['titre']}")
+            print(f"Disponible: {row['disponiblite']}")
+            print("-" * 50)
 
         cursor.close()
 
@@ -107,7 +114,10 @@ class GestionnaireBibliotheque:
         print("-" * 40)
 
         for row in resultats:
-            print(f"ID: {row['id_doc']} | Titre: {row['titre']} | Disponible: {row['disponiblite']}")
+            print(f"ID: {row['id_doc']}")
+            print(f"Titre: {row['titre']}")
+            print(f"Disponible: {row['disponiblite']}")
+            print("-" * 50)
 
         cursor.close()
 
@@ -211,7 +221,13 @@ class GestionnaireBibliotheque:
 
         for row in resultats:
             retour = row['date_retour'] if row['date_retour'] else "En cours"
-            print(f"ID: {row['id_emp']} | {row['titre']} | {row['nom']} | {retour}")
+            print(f"ID: {row['id_emp']}")
+            print(f"TITRE: {row['titre']}")
+            print(f"NOM: {row['nom']}")
+            print(f"DATE D'EMPRUNT: {row['date_emp']}")
+            print(f"DATE DE RETOUR: {retour}")
+            print("-" * 50)
+
 
         cursor.close()
     
