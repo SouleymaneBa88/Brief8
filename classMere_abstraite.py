@@ -26,11 +26,11 @@ class Document(ABC):
 
     @property
     def disponiblite(self):
-        return self.__disponiblite
+        return self._disponiblite
     
     @disponiblite.setter
     def disponiblite(self, valeur):
         if isinstance(valeur, bool):
-            self.__disponiblite = valeur
+            self._disponiblite = valeur
         else:
             print("Valeur invalide")

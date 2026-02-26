@@ -1,7 +1,5 @@
 from GestionnaireBiblio import GestionnaireBibliotheque
-# =====================================|
-# MENU principal                       |
-# =====================================|
+
 class Menu:
 
     def __init__(self):
@@ -21,16 +19,22 @@ class Menu:
             print("7. Voir emprunts")
             print("8. Quitter")
 
-            choix = int(input("Menu: "))
+            try:
+                choix = int(input("Menu: "))
+            except ValueError:
+                print("Veuillez entrer un nombre.")
+                continue
 
+            # =========================
+            # MATCH CASE
+            # =========================
             match choix:
 
                 case 1:
                     self.gestion.ajouter_document()
 
                 case 2:
-                    nom = input("Nom: ")
-                    self.gestion.ajouter_adherent(nom)
+                    self.gestion.ajouter_adherent()
 
                 case 3:
                     self.gestion.afficher_documents()
@@ -38,38 +42,57 @@ class Menu:
                 case 4:
                     self.gestion.afficher_adherents()
 
+                # =========================
+                # EMPRUNT
+                # =========================
                 case 5:
-                    nom = input("Nom adherent: ")
-                    titre = input("Titre document: ")
 
-                    ad = self.gestion.rechercher_adherent(nom)
-                    doc = self.gestion.rechercher_document(titre)
+                    self.gestion.afficher_adherents()
+                    id_adherent = input(" Choisir ID Adhérent: ")
 
-                    if ad and doc:
-                        ad.emprunter(doc)
+                    print("\n1. Livre")
+                    print("2. Magazine")
+                    choix_type = input("Choix: ")
+
+                    if choix_type == "1":
+                        self.gestion.afficher_livres()
+
+                    elif choix_type == "2":
+                        self.gestion.afficher_magazines()
+
                     else:
-                        print("Introuvable.")
+                        print("Choix invalide.")
+                        continue
 
+                    id_doc = input(" Choisir ID Document: ")
+                    self.gestion.emprunter_document(id_adherent, id_doc)
+
+                # =========================
+                # RETOUR
+                # =========================
                 case 6:
-                    nom = input("Nom adherent: ")
-                    titre = input("Titre document: ")
 
-                    ad = self.gestion.rechercher_adherent(nom)
-                    doc = self.gestion.rechercher_document(titre)
+                    print("\n===== RETOUR DOCUMENT =====")
+                    print("1. Livre")
+                    print("2. Magazine")
 
-                    if ad and doc:
-                        ad.retourner(doc)
+                    choix_type = input("Choix: ")
+
+                    if choix_type == "1":
+                        self.gestion.afficher_livres()
+
+                    elif choix_type == "2":
+                        self.gestion.afficher_magazines()
+
                     else:
-                        print("Introuvable.")
+                        print("Choix invalide.")
+                        continue
+
+                    id_doc = input(" Choisir ID Document à retourner: ")
+                    self.gestion.retourner_document(id_doc)
 
                 case 7:
-                    nom = input("Nom adherent: ")
-                    ad = self.gestion.rechercher_adherent(nom)
-
-                    if ad:
-                        ad.afficher_emprunts()
-                    else:
-                        print("Introuvable.")
+                    self.gestion.afficher_emprunts()
 
                 case 8:
                     print("Fin du programme.")
@@ -77,7 +100,6 @@ class Menu:
 
                 case _:
                     print("Choix invalide.")
-
 
 menu = Menu()
 menu.lancer()

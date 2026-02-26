@@ -1,7 +1,5 @@
 from classMere_abstraite import Document
-# =====================================|
-# MAGAZINE                             |
-# =====================================|
+
 class Magazine(Document):
 
     def Catalogue(self):
@@ -10,13 +8,11 @@ class Magazine(Document):
     def Emprunt(self):
         if self.disponiblite:
             self.disponiblite = False
-            print("Emprunt du magazine réussi.")
         else:
             print("Magazine déjà emprunté.")
 
     def Retourne(self):
-        if not self.isponiblite:
+        if not self.disponiblite:
             self.disponiblite = True
-            print("Magazine retourné avec succès.")
         else:
             print("Magazine déjà disponible.")
